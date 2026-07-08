@@ -113,6 +113,51 @@ body{
 #envScene.opening .lotusTitle, #envScene.opening #hint,
 #envScene.opening .tapRing, #envScene.opening .sceneFlies{opacity:0; pointer-events:none}
 
+/* ── RSVP gate ── */
+#rsvp{position:absolute; inset:0; z-index:22; display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-start; padding-top:11cqh;
+  background:rgba(4,21,15,.5); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  opacity:0; pointer-events:none; transition:opacity .5s var(--easePremium);}
+#rsvp.on{opacity:1; pointer-events:auto}
+.rsvpCard{width:80cqw; background:linear-gradient(172deg, rgba(13,48,34,.94), rgba(6,28,20,.97));
+  border:.4cqw solid rgba(201,162,39,.55); border-radius:5.5cqw; padding:3.4cqh 6cqw;
+  box-shadow:0 2cqw 8cqw rgba(0,0,0,.5), inset 0 0 4cqw rgba(232,255,156,.06);
+  text-align:center; cursor:auto;}
+.rsvpTitle{font-family:var(--script); font-weight:400; font-size:9.8cqw; line-height:1.15; color:var(--champ);
+  text-shadow:0 .3cqw 1cqw rgba(0,0,0,.5); margin-bottom:.6cqh;}
+.rsvpStep{display:none; flex-direction:column; gap:2cqh; align-items:center}
+.rsvpStep.on{display:flex}
+.rsvpSub{font-family:var(--serif); font-style:italic; font-size:4.9cqw; color:#CFE0C8; line-height:1.4}
+.rsvpSeatsLine{font-family:var(--serif); font-style:italic; font-size:5.6cqw; color:var(--cream); line-height:1.45}
+.rsvpSeatsLine b{color:var(--gold-light); font-style:normal; white-space:nowrap}
+#rsvpPhone{width:100%; box-sizing:border-box; text-align:center;
+  font-family:var(--serif); font-weight:600; font-size:6.4cqw; letter-spacing:.08em;
+  color:var(--ink); background:rgba(251,246,236,.96);
+  border:.35cqw solid rgba(201,162,39,.55); border-radius:3.4cqw; padding:1.5cqh 3cqw; outline:none;}
+#rsvpPhone:focus{border-color:var(--gold-light); box-shadow:0 0 2.4cqw rgba(240,215,131,.55)}
+#rsvpPhone::placeholder{color:#8FA694; font-weight:500; letter-spacing:.02em}
+.rsvpBtn{font-family:var(--serif); font-style:italic; font-weight:700; font-size:5.4cqw; letter-spacing:.04em;
+  color:#123526; background:linear-gradient(165deg,#F7E8B5,#E9C95B 55%,#C9A227);
+  border:none; border-radius:50cqw; padding:1.7cqh 9cqw; cursor:pointer;
+  box-shadow:0 .7cqw 2.4cqw rgba(0,0,0,.4);}
+.rsvpBtn:active{transform:scale(.96)}
+.rsvpErr{color:#F2B8B8; font-family:var(--serif); font-style:italic; font-size:4.2cqw; min-height:4.8cqw; margin:0}
+.seatRow{display:flex; gap:4cqw; justify-content:center}
+.seatBtn{width:14cqw; height:14cqw; border-radius:50%; cursor:pointer;
+  border:.45cqw solid rgba(201,162,39,.6); background:transparent;
+  color:var(--champ); font-family:var(--deco); font-weight:700; font-size:6.8cqw;
+  transition:all .25s var(--easeOut);}
+.seatBtn.on{background:linear-gradient(160deg,#F7E8B5,#C9A227); color:#123526;
+  box-shadow:0 0 3cqw rgba(240,215,131,.6); transform:scale(1.12);}
+.rsvpFin{font-family:var(--script); font-size:8.4cqw; color:var(--champ); line-height:1.2}
+
+/* ── transition veil (video → card) ── */
+#veil{position:absolute; inset:0; z-index:30; pointer-events:none; opacity:0;
+  background:radial-gradient(120% 90% at 50% 45%, #FFFBEA 0%, #FBEFD6 55%, #E7D9B4 100%);
+  transition:opacity .85s ease-in;}
+#veil.on{opacity:1}
+#veil.out{transition:opacity 1.2s ease-out; opacity:0}
+
 .tapRing{position:absolute; left:50%; top:64%; width:15cqw; height:15cqw; transform:translate(-50%,-50%);
   border:.45cqw solid rgba(247,232,181,.85); border-radius:50%; z-index:7; pointer-events:none;
   animation:ring 2.3s cubic-bezier(.2,.6,.3,1) 1.2s infinite; opacity:0;}
@@ -143,29 +188,25 @@ body{
 #card.in{opacity:1; pointer-events:auto}
 .cardBg{position:absolute; inset:0;
   background:
-    radial-gradient(90cqw 60cqw at 82% 12%, rgba(242,216,218,.4), transparent 60%),
-    radial-gradient(80cqw 55cqw at 12% 32%, rgba(168,201,154,.33), transparent 65%),
-    radial-gradient(70cqw 50cqw at 85% 68%, rgba(233,240,223,.55), transparent 60%),
-    radial-gradient(95cqw 70cqw at 18% 88%, rgba(200,222,189,.4), transparent 62%),
-    linear-gradient(180deg,#FBF7EA 0%, var(--cream) 45%, #EFE9D2 100%);}
+    radial-gradient(85cqw 55cqw at 50% 30%, rgba(255,251,234,.6), transparent 70%),
+    linear-gradient(180deg,#FDF3DC 0%, #FBEFD6 48%, #F1E5C6 100%);}
 .cardBg::after{content:""; position:absolute; inset:0;
-  background:radial-gradient(120% 105% at 50% 46%, transparent 62%, rgba(20,107,74,.14) 100%);}
+  background:radial-gradient(125% 108% at 50% 44%, transparent 66%, rgba(122,140,98,.16) 100%);}
+.frameArt{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  z-index:2; pointer-events:none;}
+.waterBand{position:absolute; left:0; right:0; bottom:0; height:9cqh; z-index:4; pointer-events:none;
+  background:linear-gradient(180deg, transparent 0%, rgba(107,121,80,.14) 45%, rgba(82,106,85,.32) 100%);}
+.gReflect{position:absolute; left:50%; bottom:1cqh; width:46cqw; height:3.8cqw; transform:translateX(-50%);
+  background:radial-gradient(closest-side, rgba(82,106,85,.38), transparent 72%);
+  filter:blur(.6cqw); z-index:4; pointer-events:none;}
 .frame{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
 .tiaraWrap{position:absolute; top:3.2cqh; left:50%; transform:translateX(-50%); width:40cqw; z-index:3;
   filter:drop-shadow(0 .4cqw 1cqw rgba(138,106,31,.35));}
 .eveStar{position:absolute; top:11cqh; right:25cqw; width:6.5cqw; height:6.5cqw; z-index:4;
   animation:twk 3.4s ease-in-out .6s infinite;}
-.fl{position:absolute; z-index:4; pointer-events:none;
-  filter:drop-shadow(0 .5cqw 1.4cqw rgba(20,60,40,.25));}
-.fl .swayer{animation:sway var(--dur,7s) ease-in-out var(--delay,0s) infinite alternate; transform-origin:var(--org,20% 15%)}
-@keyframes sway{0%{rotate:-1.1deg}100%{rotate:1.2deg}}
-.fl-tl{top:-2cqw; left:-3.5cqw; width:52cqw}
-.fl-tr{top:-2cqw; right:-3.5cqw; width:52cqw; transform:scaleX(-1)}
-.fl-bl{bottom:-2.5cqw; left:-4cqw; width:57cqw; transform:scale(1,-1)}
-.fl-br{bottom:-2.5cqw; right:-4cqw; width:57cqw; transform:scale(-1,-1)}
-.girlWrap{position:absolute; bottom:2.4cqh; left:50%; transform:translateX(-50%); height:33cqh; z-index:5;
-  filter:drop-shadow(0 .8cqw 2cqw rgba(10,61,44,.35));}
-.girlWrap svg{height:100%; width:auto}
+.girlWrap{position:absolute; bottom:1.6cqh; left:50%; transform:translateX(-50%); height:37cqh; z-index:5;
+  filter:drop-shadow(0 .8cqw 2.2cqw rgba(82,106,85,.4));}
+.girlImg{height:100%; width:auto; display:block}
 #cardFlies{position:absolute; inset:0; z-index:8; pointer-events:none}
 
 /* pages — layer sits ABOVE the tap zones but lets taps fall through
@@ -600,7 +641,39 @@ a.venue .t.strong{color:var(--ink)}
     <div class="tapRing" aria-hidden="true"></div>
     <button id="skipBtn" type="button">Saltar &#9656;</button>
     <div id="hint">Toca para abrir</div>
+
+    <!-- RSVP gate -->
+    <div id="rsvp">
+      <div class="rsvpCard">
+        <h3 class="rsvpTitle">Confirma tu asistencia</h3>
+
+        <div class="rsvpStep on" id="rsvpS1">
+          <p class="rsvpSub">Ingresa tu n&uacute;mero de tel&eacute;fono para continuar</p>
+          <input id="rsvpPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Tu n&uacute;mero de tel&eacute;fono">
+          <p class="rsvpErr" id="rsvpErr"></p>
+          <button class="rsvpBtn" id="rsvpNext" type="button">Continuar</button>
+        </div>
+
+        <div class="rsvpStep" id="rsvpS2">
+          <p class="rsvpSeatsLine">Tienes <b>3 asientos</b> reservados<br>a tu nombre &#10024;</p>
+          <p class="rsvpSub">&iquest;Cu&aacute;ntos asientos usar&aacute;s?</p>
+          <div class="seatRow">
+            <button class="seatBtn" type="button" data-n="1">1</button>
+            <button class="seatBtn" type="button" data-n="2">2</button>
+            <button class="seatBtn on" type="button" data-n="3">3</button>
+          </div>
+          <button class="rsvpBtn" id="rsvpConfirm" type="button">Confirmar</button>
+        </div>
+
+        <div class="rsvpStep" id="rsvpS3">
+          <p class="rsvpFin" id="rsvpFin">&iexcl;Gracias!</p>
+          <p class="rsvpSub" id="rsvpFinSub"></p>
+          <button class="rsvpBtn" id="rsvpGo" type="button">Ver invitaci&oacute;n &#10024;</button>
+        </div>
+      </div>
+    </div>
   </div>
+  <div id="veil" aria-hidden="true"></div>
 
   <div id="card">
     <div class="cardBg"></div>
@@ -611,6 +684,7 @@ a.venue .t.strong{color:var(--ink)}
             fill="none" stroke="rgba(240,215,131,.55)" stroke-width="1.1"/>
       <path d="M30,330 q-12,-8 -8,-22 M490,330 q12,-8 8,-22" fill="none" stroke="rgba(201,162,39,.6)" stroke-width="1.6"/>
     </svg>
+    <img class="frameArt" src="frame-art.webp" alt="" aria-hidden="true">
     <div class="tiaraWrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 90">
   <defs>
     <linearGradient id="ag-tiara-gold" x1="0" y1="0" x2="0" y2="1">
@@ -707,674 +781,9 @@ a.venue .t.strong{color:var(--ink)}
   <use href="#ag-tiara-spark" transform="translate(53,52) scale(0.6)"/>
 </svg></div>
     <svg class="eveStar" viewBox="0 0 100 100" aria-hidden="true"><use href="#ag-ic-star"/></svg>
-    <div class="fl fl-tl" aria-hidden="true"><div class="swayer" style="--dur:7.5s"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220">
-  <defs>
-    <linearGradient id="ag-flora-gPetalO" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#FBF6EC"/>
-      <stop offset="0.55" stop-color="#FBF6EC"/>
-      <stop offset="1" stop-color="#F2D8DA"/>
-    </linearGradient>
-    <linearGradient id="ag-flora-gPetalI" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#F8E6E8"/>
-      <stop offset="0.6" stop-color="#F2D8DA"/>
-      <stop offset="1" stop-color="#E5B9C0"/>
-    </linearGradient>
-    <linearGradient id="ag-flora-gBud" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#F8E6E8"/>
-      <stop offset="0.5" stop-color="#F2D8DA"/>
-      <stop offset="1" stop-color="#E8C0C6"/>
-    </linearGradient>
-    <radialGradient id="ag-flora-gDisc" cx="0.5" cy="0.4" r="0.7">
-      <stop offset="0" stop-color="#A5812A"/>
-      <stop offset="1" stop-color="#8A6A1F"/>
-    </radialGradient>
-    <radialGradient id="ag-flora-gPad" cx="0.42" cy="0.4" r="0.75">
-      <stop offset="0" stop-color="#1E7A54"/>
-      <stop offset="1" stop-color="#146B4A"/>
-    </radialGradient>
-    <radialGradient id="ag-flora-gGlow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#F7E8B5" stop-opacity="0.20"/>
-      <stop offset="1" stop-color="#F7E8B5" stop-opacity="0"/>
-    </radialGradient>
-
-    <path id="ag-flora-petal" d="M0 0 C10 -12 11 -30 0 -44 C-11 -30 -10 -12 0 0 Z"/>
-
-    <g id="ag-flora-leaf">
-      <path d="M0 0 C14 -13 17 -38 2 -56 C-11 -39 -12 -15 0 0 Z"/>
-      <path d="M0 -8 C2 -22 3 -36 2 -50" fill="none" stroke="#0A3D2C" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"/>
-    </g>
-
-    <g id="ag-flora-blossom">
-      <g fill="url(#ag-flora-gPetalO)" stroke="#C9A227" stroke-width="0.7" stroke-opacity="0.65">
-        <use href="#ag-flora-petal"/>
-        <use href="#ag-flora-petal" transform="rotate(45)"/>
-        <use href="#ag-flora-petal" transform="rotate(90)"/>
-        <use href="#ag-flora-petal" transform="rotate(135)"/>
-        <use href="#ag-flora-petal" transform="rotate(180)"/>
-        <use href="#ag-flora-petal" transform="rotate(225)"/>
-        <use href="#ag-flora-petal" transform="rotate(270)"/>
-        <use href="#ag-flora-petal" transform="rotate(315)"/>
-      </g>
-      <g fill="url(#ag-flora-gPetalI)" stroke="#C9A227" stroke-width="0.5" stroke-opacity="0.4">
-        <use href="#ag-flora-petal" transform="rotate(22.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(67.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(112.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(157.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(202.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(247.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(292.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(337.5) scale(0.58)"/>
-      </g>
-      <circle r="7.5" fill="url(#ag-flora-gDisc)"/>
-      <g fill="#C9A227">
-        <circle cx="10.5" cy="0" r="1.7"/>
-        <circle cx="7.4" cy="7.4" r="1.7"/>
-        <circle cx="0" cy="10.5" r="1.7"/>
-        <circle cx="-7.4" cy="7.4" r="1.7"/>
-        <circle cx="-10.5" cy="0" r="1.7"/>
-        <circle cx="-7.4" cy="-7.4" r="1.7"/>
-        <circle cx="0" cy="-10.5" r="1.7"/>
-        <circle cx="7.4" cy="-7.4" r="1.7"/>
-      </g>
-      <circle cx="-2" cy="-2.5" r="2" fill="#F0D783"/>
-    </g>
-
-    <g id="ag-flora-bud">
-      <path d="M0 2 C9 -3 10 -17 0 -26 C-10 -17 -9 -3 0 2 Z" fill="url(#ag-flora-gBud)"/>
-      <path d="M0 3 C-7 0 -11 -9 -8 -17 C-5 -10 -3 -4 1 -1 Z" fill="#7FBF6A"/>
-      <path d="M0 3 C7 0 11 -9 8 -17 C5 -10 3 -4 -1 -1 Z" fill="#7FBF6A"/>
-    </g>
-
-    <path id="ag-flora-spark" d="M0 -6 L1.3 -1.3 L6 0 L1.3 1.3 L0 6 L-1.3 1.3 L-6 0 L-1.3 -1.3 Z"/>
-  </defs>
-
-  <!-- soft champagne glow behind cluster -->
-  <circle cx="78" cy="66" r="85" fill="url(#ag-flora-gGlow)"/>
-
-  <!-- lily pad with pie-notch, tucked behind blossoms -->
-  <g>
-    <path d="M78 58 L101 18.2 A46 46 0 1 0 119.7 38.5 Z" fill="url(#ag-flora-gPad)" stroke="#2E8B5F" stroke-width="2"/>
-    <path d="M78 58 L44 26 M78 58 L38 82 M78 58 L70 102" stroke="#2E8B5F" stroke-width="1.2" stroke-opacity="0.45" fill="none"/>
-  </g>
-
-  <!-- leaves -->
-  <use href="#ag-flora-leaf" fill="#1E7A54" transform="translate(96 36) rotate(55)"/>
-  <use href="#ag-flora-leaf" fill="#7FBF6A" transform="translate(30 36) rotate(-32) scale(0.7)"/>
-  <use href="#ag-flora-leaf" fill="#7FBF6A" transform="translate(26 100) rotate(188)"/>
-  <use href="#ag-flora-leaf" fill="#C1D0B5" transform="translate(112 118) rotate(128) scale(0.9)"/>
-  <use href="#ag-flora-leaf" fill="#C1D0B5" transform="translate(150 60) rotate(88) scale(0.7)"/>
-  <use href="#ag-flora-leaf" fill="#1E7A54" transform="translate(58 148) rotate(172) scale(0.8)"/>
-
-  <!-- gold filigree tendrils -->
-  <g fill="none" stroke="#C9A227" stroke-width="1.7" stroke-linecap="round">
-    <path d="M95 30 C140 8 185 14 212 36 C223 46 220 60 209 58 C201 56.5 201 47 209 46"/>
-    <path d="M105 110 C150 132 188 142 215 138 C228 136 231 123 221 120 C214 118 211 127 218 129"/>
-    <path d="M60 140 C68 175 85 196 108 202 C120 205 126 194 117 189 C110 185 105 194 112 197"/>
-    <path d="M60 20 C78 8 96 8 112 16 C120 20 119 28 111 28 C105 28 105 21 111 20"/>
-  </g>
-  <g fill="#C9A227">
-    <circle cx="209" cy="46" r="1.8"/>
-    <circle cx="218" cy="129" r="1.8"/>
-    <circle cx="112" cy="197" r="1.8"/>
-    <circle cx="111" cy="20" r="1.6"/>
-  </g>
-
-  <!-- bud stems -->
-  <g fill="none" stroke="#7FBF6A" stroke-width="2" stroke-linecap="round">
-    <path d="M125 70 C148 60 165 50 180 42"/>
-    <path d="M100 115 C104 138 108 155 114 169"/>
-  </g>
-
-  <!-- blossoms -->
-  <use href="#ag-flora-blossom" transform="translate(130 98) rotate(15) scale(0.85)"/>
-  <use href="#ag-flora-blossom" transform="translate(62 60)"/>
-  <use href="#ag-flora-blossom" transform="translate(42 150) rotate(-10) scale(0.58)"/>
-
-  <!-- buds -->
-  <use href="#ag-flora-bud" transform="translate(182 40) rotate(75)"/>
-  <use href="#ag-flora-bud" transform="translate(115 172) rotate(160) scale(0.9)"/>
-
-  <!-- sparkles -->
-  <g fill="#F7E8B5">
-    <use href="#ag-flora-spark" transform="translate(196 80)"/>
-    <use href="#ag-flora-spark" transform="translate(162 182) scale(0.8)"/>
-    <use href="#ag-flora-spark" transform="translate(234 100) scale(0.7)"/>
-  </g>
-</svg></div></div>
-    <div class="fl fl-tr" aria-hidden="true"><div class="swayer" style="--dur:8.4s;--delay:.9s"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220">
-  <defs>
-    <linearGradient id="ag-flora-gPetalO" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#FBF6EC"/>
-      <stop offset="0.55" stop-color="#FBF6EC"/>
-      <stop offset="1" stop-color="#F2D8DA"/>
-    </linearGradient>
-    <linearGradient id="ag-flora-gPetalI" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#F8E6E8"/>
-      <stop offset="0.6" stop-color="#F2D8DA"/>
-      <stop offset="1" stop-color="#E5B9C0"/>
-    </linearGradient>
-    <linearGradient id="ag-flora-gBud" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#F8E6E8"/>
-      <stop offset="0.5" stop-color="#F2D8DA"/>
-      <stop offset="1" stop-color="#E8C0C6"/>
-    </linearGradient>
-    <radialGradient id="ag-flora-gDisc" cx="0.5" cy="0.4" r="0.7">
-      <stop offset="0" stop-color="#A5812A"/>
-      <stop offset="1" stop-color="#8A6A1F"/>
-    </radialGradient>
-    <radialGradient id="ag-flora-gPad" cx="0.42" cy="0.4" r="0.75">
-      <stop offset="0" stop-color="#1E7A54"/>
-      <stop offset="1" stop-color="#146B4A"/>
-    </radialGradient>
-    <radialGradient id="ag-flora-gGlow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#F7E8B5" stop-opacity="0.20"/>
-      <stop offset="1" stop-color="#F7E8B5" stop-opacity="0"/>
-    </radialGradient>
-
-    <path id="ag-flora-petal" d="M0 0 C10 -12 11 -30 0 -44 C-11 -30 -10 -12 0 0 Z"/>
-
-    <g id="ag-flora-leaf">
-      <path d="M0 0 C14 -13 17 -38 2 -56 C-11 -39 -12 -15 0 0 Z"/>
-      <path d="M0 -8 C2 -22 3 -36 2 -50" fill="none" stroke="#0A3D2C" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"/>
-    </g>
-
-    <g id="ag-flora-blossom">
-      <g fill="url(#ag-flora-gPetalO)" stroke="#C9A227" stroke-width="0.7" stroke-opacity="0.65">
-        <use href="#ag-flora-petal"/>
-        <use href="#ag-flora-petal" transform="rotate(45)"/>
-        <use href="#ag-flora-petal" transform="rotate(90)"/>
-        <use href="#ag-flora-petal" transform="rotate(135)"/>
-        <use href="#ag-flora-petal" transform="rotate(180)"/>
-        <use href="#ag-flora-petal" transform="rotate(225)"/>
-        <use href="#ag-flora-petal" transform="rotate(270)"/>
-        <use href="#ag-flora-petal" transform="rotate(315)"/>
-      </g>
-      <g fill="url(#ag-flora-gPetalI)" stroke="#C9A227" stroke-width="0.5" stroke-opacity="0.4">
-        <use href="#ag-flora-petal" transform="rotate(22.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(67.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(112.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(157.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(202.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(247.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(292.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(337.5) scale(0.58)"/>
-      </g>
-      <circle r="7.5" fill="url(#ag-flora-gDisc)"/>
-      <g fill="#C9A227">
-        <circle cx="10.5" cy="0" r="1.7"/>
-        <circle cx="7.4" cy="7.4" r="1.7"/>
-        <circle cx="0" cy="10.5" r="1.7"/>
-        <circle cx="-7.4" cy="7.4" r="1.7"/>
-        <circle cx="-10.5" cy="0" r="1.7"/>
-        <circle cx="-7.4" cy="-7.4" r="1.7"/>
-        <circle cx="0" cy="-10.5" r="1.7"/>
-        <circle cx="7.4" cy="-7.4" r="1.7"/>
-      </g>
-      <circle cx="-2" cy="-2.5" r="2" fill="#F0D783"/>
-    </g>
-
-    <g id="ag-flora-bud">
-      <path d="M0 2 C9 -3 10 -17 0 -26 C-10 -17 -9 -3 0 2 Z" fill="url(#ag-flora-gBud)"/>
-      <path d="M0 3 C-7 0 -11 -9 -8 -17 C-5 -10 -3 -4 1 -1 Z" fill="#7FBF6A"/>
-      <path d="M0 3 C7 0 11 -9 8 -17 C5 -10 3 -4 -1 -1 Z" fill="#7FBF6A"/>
-    </g>
-
-    <path id="ag-flora-spark" d="M0 -6 L1.3 -1.3 L6 0 L1.3 1.3 L0 6 L-1.3 1.3 L-6 0 L-1.3 -1.3 Z"/>
-  </defs>
-
-  <!-- soft champagne glow behind cluster -->
-  <circle cx="78" cy="66" r="85" fill="url(#ag-flora-gGlow)"/>
-
-  <!-- lily pad with pie-notch, tucked behind blossoms -->
-  <g>
-    <path d="M78 58 L101 18.2 A46 46 0 1 0 119.7 38.5 Z" fill="url(#ag-flora-gPad)" stroke="#2E8B5F" stroke-width="2"/>
-    <path d="M78 58 L44 26 M78 58 L38 82 M78 58 L70 102" stroke="#2E8B5F" stroke-width="1.2" stroke-opacity="0.45" fill="none"/>
-  </g>
-
-  <!-- leaves -->
-  <use href="#ag-flora-leaf" fill="#1E7A54" transform="translate(96 36) rotate(55)"/>
-  <use href="#ag-flora-leaf" fill="#7FBF6A" transform="translate(30 36) rotate(-32) scale(0.7)"/>
-  <use href="#ag-flora-leaf" fill="#7FBF6A" transform="translate(26 100) rotate(188)"/>
-  <use href="#ag-flora-leaf" fill="#C1D0B5" transform="translate(112 118) rotate(128) scale(0.9)"/>
-  <use href="#ag-flora-leaf" fill="#C1D0B5" transform="translate(150 60) rotate(88) scale(0.7)"/>
-  <use href="#ag-flora-leaf" fill="#1E7A54" transform="translate(58 148) rotate(172) scale(0.8)"/>
-
-  <!-- gold filigree tendrils -->
-  <g fill="none" stroke="#C9A227" stroke-width="1.7" stroke-linecap="round">
-    <path d="M95 30 C140 8 185 14 212 36 C223 46 220 60 209 58 C201 56.5 201 47 209 46"/>
-    <path d="M105 110 C150 132 188 142 215 138 C228 136 231 123 221 120 C214 118 211 127 218 129"/>
-    <path d="M60 140 C68 175 85 196 108 202 C120 205 126 194 117 189 C110 185 105 194 112 197"/>
-    <path d="M60 20 C78 8 96 8 112 16 C120 20 119 28 111 28 C105 28 105 21 111 20"/>
-  </g>
-  <g fill="#C9A227">
-    <circle cx="209" cy="46" r="1.8"/>
-    <circle cx="218" cy="129" r="1.8"/>
-    <circle cx="112" cy="197" r="1.8"/>
-    <circle cx="111" cy="20" r="1.6"/>
-  </g>
-
-  <!-- bud stems -->
-  <g fill="none" stroke="#7FBF6A" stroke-width="2" stroke-linecap="round">
-    <path d="M125 70 C148 60 165 50 180 42"/>
-    <path d="M100 115 C104 138 108 155 114 169"/>
-  </g>
-
-  <!-- blossoms -->
-  <use href="#ag-flora-blossom" transform="translate(130 98) rotate(15) scale(0.85)"/>
-  <use href="#ag-flora-blossom" transform="translate(62 60)"/>
-  <use href="#ag-flora-blossom" transform="translate(42 150) rotate(-10) scale(0.58)"/>
-
-  <!-- buds -->
-  <use href="#ag-flora-bud" transform="translate(182 40) rotate(75)"/>
-  <use href="#ag-flora-bud" transform="translate(115 172) rotate(160) scale(0.9)"/>
-
-  <!-- sparkles -->
-  <g fill="#F7E8B5">
-    <use href="#ag-flora-spark" transform="translate(196 80)"/>
-    <use href="#ag-flora-spark" transform="translate(162 182) scale(0.8)"/>
-    <use href="#ag-flora-spark" transform="translate(234 100) scale(0.7)"/>
-  </g>
-</svg></div></div>
-    <div class="fl fl-bl" aria-hidden="true"><div class="swayer" style="--dur:8.9s;--delay:.4s"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220">
-  <defs>
-    <linearGradient id="ag-flora-gPetalO" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#FBF6EC"/>
-      <stop offset="0.55" stop-color="#FBF6EC"/>
-      <stop offset="1" stop-color="#F2D8DA"/>
-    </linearGradient>
-    <linearGradient id="ag-flora-gPetalI" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#F8E6E8"/>
-      <stop offset="0.6" stop-color="#F2D8DA"/>
-      <stop offset="1" stop-color="#E5B9C0"/>
-    </linearGradient>
-    <linearGradient id="ag-flora-gBud" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#F8E6E8"/>
-      <stop offset="0.5" stop-color="#F2D8DA"/>
-      <stop offset="1" stop-color="#E8C0C6"/>
-    </linearGradient>
-    <radialGradient id="ag-flora-gDisc" cx="0.5" cy="0.4" r="0.7">
-      <stop offset="0" stop-color="#A5812A"/>
-      <stop offset="1" stop-color="#8A6A1F"/>
-    </radialGradient>
-    <radialGradient id="ag-flora-gPad" cx="0.42" cy="0.4" r="0.75">
-      <stop offset="0" stop-color="#1E7A54"/>
-      <stop offset="1" stop-color="#146B4A"/>
-    </radialGradient>
-    <radialGradient id="ag-flora-gGlow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#F7E8B5" stop-opacity="0.20"/>
-      <stop offset="1" stop-color="#F7E8B5" stop-opacity="0"/>
-    </radialGradient>
-
-    <path id="ag-flora-petal" d="M0 0 C10 -12 11 -30 0 -44 C-11 -30 -10 -12 0 0 Z"/>
-
-    <g id="ag-flora-leaf">
-      <path d="M0 0 C14 -13 17 -38 2 -56 C-11 -39 -12 -15 0 0 Z"/>
-      <path d="M0 -8 C2 -22 3 -36 2 -50" fill="none" stroke="#0A3D2C" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"/>
-    </g>
-
-    <g id="ag-flora-blossom">
-      <g fill="url(#ag-flora-gPetalO)" stroke="#C9A227" stroke-width="0.7" stroke-opacity="0.65">
-        <use href="#ag-flora-petal"/>
-        <use href="#ag-flora-petal" transform="rotate(45)"/>
-        <use href="#ag-flora-petal" transform="rotate(90)"/>
-        <use href="#ag-flora-petal" transform="rotate(135)"/>
-        <use href="#ag-flora-petal" transform="rotate(180)"/>
-        <use href="#ag-flora-petal" transform="rotate(225)"/>
-        <use href="#ag-flora-petal" transform="rotate(270)"/>
-        <use href="#ag-flora-petal" transform="rotate(315)"/>
-      </g>
-      <g fill="url(#ag-flora-gPetalI)" stroke="#C9A227" stroke-width="0.5" stroke-opacity="0.4">
-        <use href="#ag-flora-petal" transform="rotate(22.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(67.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(112.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(157.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(202.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(247.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(292.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(337.5) scale(0.58)"/>
-      </g>
-      <circle r="7.5" fill="url(#ag-flora-gDisc)"/>
-      <g fill="#C9A227">
-        <circle cx="10.5" cy="0" r="1.7"/>
-        <circle cx="7.4" cy="7.4" r="1.7"/>
-        <circle cx="0" cy="10.5" r="1.7"/>
-        <circle cx="-7.4" cy="7.4" r="1.7"/>
-        <circle cx="-10.5" cy="0" r="1.7"/>
-        <circle cx="-7.4" cy="-7.4" r="1.7"/>
-        <circle cx="0" cy="-10.5" r="1.7"/>
-        <circle cx="7.4" cy="-7.4" r="1.7"/>
-      </g>
-      <circle cx="-2" cy="-2.5" r="2" fill="#F0D783"/>
-    </g>
-
-    <g id="ag-flora-bud">
-      <path d="M0 2 C9 -3 10 -17 0 -26 C-10 -17 -9 -3 0 2 Z" fill="url(#ag-flora-gBud)"/>
-      <path d="M0 3 C-7 0 -11 -9 -8 -17 C-5 -10 -3 -4 1 -1 Z" fill="#7FBF6A"/>
-      <path d="M0 3 C7 0 11 -9 8 -17 C5 -10 3 -4 -1 -1 Z" fill="#7FBF6A"/>
-    </g>
-
-    <path id="ag-flora-spark" d="M0 -6 L1.3 -1.3 L6 0 L1.3 1.3 L0 6 L-1.3 1.3 L-6 0 L-1.3 -1.3 Z"/>
-  </defs>
-
-  <!-- soft champagne glow behind cluster -->
-  <circle cx="78" cy="66" r="85" fill="url(#ag-flora-gGlow)"/>
-
-  <!-- lily pad with pie-notch, tucked behind blossoms -->
-  <g>
-    <path d="M78 58 L101 18.2 A46 46 0 1 0 119.7 38.5 Z" fill="url(#ag-flora-gPad)" stroke="#2E8B5F" stroke-width="2"/>
-    <path d="M78 58 L44 26 M78 58 L38 82 M78 58 L70 102" stroke="#2E8B5F" stroke-width="1.2" stroke-opacity="0.45" fill="none"/>
-  </g>
-
-  <!-- leaves -->
-  <use href="#ag-flora-leaf" fill="#1E7A54" transform="translate(96 36) rotate(55)"/>
-  <use href="#ag-flora-leaf" fill="#7FBF6A" transform="translate(30 36) rotate(-32) scale(0.7)"/>
-  <use href="#ag-flora-leaf" fill="#7FBF6A" transform="translate(26 100) rotate(188)"/>
-  <use href="#ag-flora-leaf" fill="#C1D0B5" transform="translate(112 118) rotate(128) scale(0.9)"/>
-  <use href="#ag-flora-leaf" fill="#C1D0B5" transform="translate(150 60) rotate(88) scale(0.7)"/>
-  <use href="#ag-flora-leaf" fill="#1E7A54" transform="translate(58 148) rotate(172) scale(0.8)"/>
-
-  <!-- gold filigree tendrils -->
-  <g fill="none" stroke="#C9A227" stroke-width="1.7" stroke-linecap="round">
-    <path d="M95 30 C140 8 185 14 212 36 C223 46 220 60 209 58 C201 56.5 201 47 209 46"/>
-    <path d="M105 110 C150 132 188 142 215 138 C228 136 231 123 221 120 C214 118 211 127 218 129"/>
-    <path d="M60 140 C68 175 85 196 108 202 C120 205 126 194 117 189 C110 185 105 194 112 197"/>
-    <path d="M60 20 C78 8 96 8 112 16 C120 20 119 28 111 28 C105 28 105 21 111 20"/>
-  </g>
-  <g fill="#C9A227">
-    <circle cx="209" cy="46" r="1.8"/>
-    <circle cx="218" cy="129" r="1.8"/>
-    <circle cx="112" cy="197" r="1.8"/>
-    <circle cx="111" cy="20" r="1.6"/>
-  </g>
-
-  <!-- bud stems -->
-  <g fill="none" stroke="#7FBF6A" stroke-width="2" stroke-linecap="round">
-    <path d="M125 70 C148 60 165 50 180 42"/>
-    <path d="M100 115 C104 138 108 155 114 169"/>
-  </g>
-
-  <!-- blossoms -->
-  <use href="#ag-flora-blossom" transform="translate(130 98) rotate(15) scale(0.85)"/>
-  <use href="#ag-flora-blossom" transform="translate(62 60)"/>
-  <use href="#ag-flora-blossom" transform="translate(42 150) rotate(-10) scale(0.58)"/>
-
-  <!-- buds -->
-  <use href="#ag-flora-bud" transform="translate(182 40) rotate(75)"/>
-  <use href="#ag-flora-bud" transform="translate(115 172) rotate(160) scale(0.9)"/>
-
-  <!-- sparkles -->
-  <g fill="#F7E8B5">
-    <use href="#ag-flora-spark" transform="translate(196 80)"/>
-    <use href="#ag-flora-spark" transform="translate(162 182) scale(0.8)"/>
-    <use href="#ag-flora-spark" transform="translate(234 100) scale(0.7)"/>
-  </g>
-</svg></div></div>
-    <div class="fl fl-br" aria-hidden="true"><div class="swayer" style="--dur:7.9s;--delay:1.3s"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220">
-  <defs>
-    <linearGradient id="ag-flora-gPetalO" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#FBF6EC"/>
-      <stop offset="0.55" stop-color="#FBF6EC"/>
-      <stop offset="1" stop-color="#F2D8DA"/>
-    </linearGradient>
-    <linearGradient id="ag-flora-gPetalI" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#F8E6E8"/>
-      <stop offset="0.6" stop-color="#F2D8DA"/>
-      <stop offset="1" stop-color="#E5B9C0"/>
-    </linearGradient>
-    <linearGradient id="ag-flora-gBud" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#F8E6E8"/>
-      <stop offset="0.5" stop-color="#F2D8DA"/>
-      <stop offset="1" stop-color="#E8C0C6"/>
-    </linearGradient>
-    <radialGradient id="ag-flora-gDisc" cx="0.5" cy="0.4" r="0.7">
-      <stop offset="0" stop-color="#A5812A"/>
-      <stop offset="1" stop-color="#8A6A1F"/>
-    </radialGradient>
-    <radialGradient id="ag-flora-gPad" cx="0.42" cy="0.4" r="0.75">
-      <stop offset="0" stop-color="#1E7A54"/>
-      <stop offset="1" stop-color="#146B4A"/>
-    </radialGradient>
-    <radialGradient id="ag-flora-gGlow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#F7E8B5" stop-opacity="0.20"/>
-      <stop offset="1" stop-color="#F7E8B5" stop-opacity="0"/>
-    </radialGradient>
-
-    <path id="ag-flora-petal" d="M0 0 C10 -12 11 -30 0 -44 C-11 -30 -10 -12 0 0 Z"/>
-
-    <g id="ag-flora-leaf">
-      <path d="M0 0 C14 -13 17 -38 2 -56 C-11 -39 -12 -15 0 0 Z"/>
-      <path d="M0 -8 C2 -22 3 -36 2 -50" fill="none" stroke="#0A3D2C" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"/>
-    </g>
-
-    <g id="ag-flora-blossom">
-      <g fill="url(#ag-flora-gPetalO)" stroke="#C9A227" stroke-width="0.7" stroke-opacity="0.65">
-        <use href="#ag-flora-petal"/>
-        <use href="#ag-flora-petal" transform="rotate(45)"/>
-        <use href="#ag-flora-petal" transform="rotate(90)"/>
-        <use href="#ag-flora-petal" transform="rotate(135)"/>
-        <use href="#ag-flora-petal" transform="rotate(180)"/>
-        <use href="#ag-flora-petal" transform="rotate(225)"/>
-        <use href="#ag-flora-petal" transform="rotate(270)"/>
-        <use href="#ag-flora-petal" transform="rotate(315)"/>
-      </g>
-      <g fill="url(#ag-flora-gPetalI)" stroke="#C9A227" stroke-width="0.5" stroke-opacity="0.4">
-        <use href="#ag-flora-petal" transform="rotate(22.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(67.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(112.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(157.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(202.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(247.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(292.5) scale(0.58)"/>
-        <use href="#ag-flora-petal" transform="rotate(337.5) scale(0.58)"/>
-      </g>
-      <circle r="7.5" fill="url(#ag-flora-gDisc)"/>
-      <g fill="#C9A227">
-        <circle cx="10.5" cy="0" r="1.7"/>
-        <circle cx="7.4" cy="7.4" r="1.7"/>
-        <circle cx="0" cy="10.5" r="1.7"/>
-        <circle cx="-7.4" cy="7.4" r="1.7"/>
-        <circle cx="-10.5" cy="0" r="1.7"/>
-        <circle cx="-7.4" cy="-7.4" r="1.7"/>
-        <circle cx="0" cy="-10.5" r="1.7"/>
-        <circle cx="7.4" cy="-7.4" r="1.7"/>
-      </g>
-      <circle cx="-2" cy="-2.5" r="2" fill="#F0D783"/>
-    </g>
-
-    <g id="ag-flora-bud">
-      <path d="M0 2 C9 -3 10 -17 0 -26 C-10 -17 -9 -3 0 2 Z" fill="url(#ag-flora-gBud)"/>
-      <path d="M0 3 C-7 0 -11 -9 -8 -17 C-5 -10 -3 -4 1 -1 Z" fill="#7FBF6A"/>
-      <path d="M0 3 C7 0 11 -9 8 -17 C5 -10 3 -4 -1 -1 Z" fill="#7FBF6A"/>
-    </g>
-
-    <path id="ag-flora-spark" d="M0 -6 L1.3 -1.3 L6 0 L1.3 1.3 L0 6 L-1.3 1.3 L-6 0 L-1.3 -1.3 Z"/>
-  </defs>
-
-  <!-- soft champagne glow behind cluster -->
-  <circle cx="78" cy="66" r="85" fill="url(#ag-flora-gGlow)"/>
-
-  <!-- lily pad with pie-notch, tucked behind blossoms -->
-  <g>
-    <path d="M78 58 L101 18.2 A46 46 0 1 0 119.7 38.5 Z" fill="url(#ag-flora-gPad)" stroke="#2E8B5F" stroke-width="2"/>
-    <path d="M78 58 L44 26 M78 58 L38 82 M78 58 L70 102" stroke="#2E8B5F" stroke-width="1.2" stroke-opacity="0.45" fill="none"/>
-  </g>
-
-  <!-- leaves -->
-  <use href="#ag-flora-leaf" fill="#1E7A54" transform="translate(96 36) rotate(55)"/>
-  <use href="#ag-flora-leaf" fill="#7FBF6A" transform="translate(30 36) rotate(-32) scale(0.7)"/>
-  <use href="#ag-flora-leaf" fill="#7FBF6A" transform="translate(26 100) rotate(188)"/>
-  <use href="#ag-flora-leaf" fill="#C1D0B5" transform="translate(112 118) rotate(128) scale(0.9)"/>
-  <use href="#ag-flora-leaf" fill="#C1D0B5" transform="translate(150 60) rotate(88) scale(0.7)"/>
-  <use href="#ag-flora-leaf" fill="#1E7A54" transform="translate(58 148) rotate(172) scale(0.8)"/>
-
-  <!-- gold filigree tendrils -->
-  <g fill="none" stroke="#C9A227" stroke-width="1.7" stroke-linecap="round">
-    <path d="M95 30 C140 8 185 14 212 36 C223 46 220 60 209 58 C201 56.5 201 47 209 46"/>
-    <path d="M105 110 C150 132 188 142 215 138 C228 136 231 123 221 120 C214 118 211 127 218 129"/>
-    <path d="M60 140 C68 175 85 196 108 202 C120 205 126 194 117 189 C110 185 105 194 112 197"/>
-    <path d="M60 20 C78 8 96 8 112 16 C120 20 119 28 111 28 C105 28 105 21 111 20"/>
-  </g>
-  <g fill="#C9A227">
-    <circle cx="209" cy="46" r="1.8"/>
-    <circle cx="218" cy="129" r="1.8"/>
-    <circle cx="112" cy="197" r="1.8"/>
-    <circle cx="111" cy="20" r="1.6"/>
-  </g>
-
-  <!-- bud stems -->
-  <g fill="none" stroke="#7FBF6A" stroke-width="2" stroke-linecap="round">
-    <path d="M125 70 C148 60 165 50 180 42"/>
-    <path d="M100 115 C104 138 108 155 114 169"/>
-  </g>
-
-  <!-- blossoms -->
-  <use href="#ag-flora-blossom" transform="translate(130 98) rotate(15) scale(0.85)"/>
-  <use href="#ag-flora-blossom" transform="translate(62 60)"/>
-  <use href="#ag-flora-blossom" transform="translate(42 150) rotate(-10) scale(0.58)"/>
-
-  <!-- buds -->
-  <use href="#ag-flora-bud" transform="translate(182 40) rotate(75)"/>
-  <use href="#ag-flora-bud" transform="translate(115 172) rotate(160) scale(0.9)"/>
-
-  <!-- sparkles -->
-  <g fill="#F7E8B5">
-    <use href="#ag-flora-spark" transform="translate(196 80)"/>
-    <use href="#ag-flora-spark" transform="translate(162 182) scale(0.8)"/>
-    <use href="#ag-flora-spark" transform="translate(234 100) scale(0.7)"/>
-  </g>
-</svg></div></div>
-    <div class="girlWrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 280">
-  <defs>
-    <linearGradient id="ag-girl-skA" gradientUnits="userSpaceOnUse" x1="0" y1="222" x2="0" y2="280">
-      <stop offset="0" stop-color="#0A3D2C"/><stop offset="0.55" stop-color="#1E7A54"/><stop offset="1" stop-color="#22835B"/>
-    </linearGradient>
-    <linearGradient id="ag-girl-skB" gradientUnits="userSpaceOnUse" x1="0" y1="190" x2="0" y2="244">
-      <stop offset="0" stop-color="#0A3D2C"/><stop offset="0.6" stop-color="#146B4A"/><stop offset="1" stop-color="#177450"/>
-    </linearGradient>
-    <linearGradient id="ag-girl-skC" gradientUnits="userSpaceOnUse" x1="0" y1="158" x2="0" y2="212">
-      <stop offset="0" stop-color="#0A3D2C"/><stop offset="0.6" stop-color="#2E8B5F"/><stop offset="1" stop-color="#339465"/>
-    </linearGradient>
-    <linearGradient id="ag-girl-skD" gradientUnits="userSpaceOnUse" x1="0" y1="116" x2="0" y2="176">
-      <stop offset="0" stop-color="#0A3D2C"/><stop offset="0.5" stop-color="#146B4A"/><stop offset="1" stop-color="#1B7551"/>
-    </linearGradient>
-    <linearGradient id="ag-girl-bod" gradientUnits="userSpaceOnUse" x1="89" y1="0" x2="131" y2="0">
-      <stop offset="0" stop-color="#0A3D2C"/><stop offset="0.28" stop-color="#146B4A"/><stop offset="0.5" stop-color="#1E7A54"/><stop offset="0.72" stop-color="#146B4A"/><stop offset="1" stop-color="#0A3D2C"/>
-    </linearGradient>
-    <linearGradient id="ag-girl-gold" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="127">
-      <stop offset="0" stop-color="#F0D783"/><stop offset="0.5" stop-color="#E7C55E"/><stop offset="1" stop-color="#C9A227"/>
-    </linearGradient>
-    <linearGradient id="ag-girl-tailg" gradientUnits="userSpaceOnUse" x1="0" y1="122" x2="0" y2="192">
-      <stop offset="0" stop-color="#C9A227"/><stop offset="1" stop-color="#8A6A1F"/>
-    </linearGradient>
-    <linearGradient id="ag-girl-hairg" gradientUnits="userSpaceOnUse" x1="90" y1="0" x2="130" y2="0">
-      <stop offset="0" stop-color="#3B2A1E"/><stop offset="0.55" stop-color="#3B2A1E"/><stop offset="1" stop-color="#241812"/>
-    </linearGradient>
-    <filter id="ag-girl-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.3"/></filter>
-    <path id="ag-girl-fl" d="M1.18,-1.62 Q0,-5.6 -1.18,-1.62 Q-5.33,-1.73 -1.9,0.62 Q-3.29,4.53 0,2 Q3.29,4.53 1.9,0.62 Q5.33,-1.73 1.18,-1.62 Z"/>
-    <path id="ag-girl-l1" d="M99,122 C74,148 34,196 16,258 C15,261 14.3,263.7 14,266 q13.7,26 27.4,0 q13.7,26 27.4,0 q13.7,26 27.4,0 q13.7,26 27.4,0 q13.7,26 27.4,0 q13.7,26 27.4,0 q13.7,26 27.4,0 C205.7,263.7 205,261 204,258 C186,196 146,148 121,122 C114,124 106,124 99,122 Z"/>
-    <path id="ag-girl-l2" d="M99,120 C78,142 46,180 30,224 C28.6,226.7 27.3,229.4 26,232 q14,24 28,0 q14,24 28,0 q14,24 28,0 q14,24 28,0 q14,24 28,0 q14,24 28,0 C192.7,229.4 191.4,226.7 190,224 C174,180 142,142 121,120 C114,122 106,122 99,120 Z"/>
-    <path id="ag-girl-l3" d="M99,120 C82,138 58,162 46,192 C44,194 42,196 40,198 q14,24 28,0 q14,24 28,0 q14,24 28,0 q14,24 28,0 q14,24 28,0 C178,196 176,194 174,192 C162,162 138,138 121,120 C114,122 106,122 99,120 Z"/>
-    <path id="ag-girl-l4" d="M99,118 C88,132 72,142 62,160 C60.7,161.7 59.3,163.4 58,165 q13,22 26,0 q13,22 26,0 q13,22 26,0 q13,22 26,0 C160.7,163.4 159.3,161.7 158,160 C148,142 132,132 121,118 C114,120 106,120 99,118 Z"/>
-    <path id="ag-girl-tail" d="M104.5,122.5 C99.5,138 93.5,155 90.5,171 C89.2,178 88.6,184 89.2,189.5 L95.4,183.7 L98.8,190.3 C100.8,182.5 102.4,174.5 104,166.5 C106.4,153 108.4,137 110,124 Z"/>
-    <path id="ag-girl-loop" d="M105,114.5 C96,110.5 86.5,111.5 85,117 C83.8,122 91.5,126.5 104,123 C102.8,120.5 102.8,117 105,114.5 Z"/>
-  </defs>
-
-  <!-- ball gown skirt: 4 scalloped ruffle layers, bottom-up -->
-  <use href="#ag-girl-l1" fill="url(#ag-girl-skA)" stroke="#C9A227" stroke-width="0.7" stroke-opacity="0.65"/>
-  <use href="#ag-girl-l2" transform="translate(0,6)" fill="#051710" opacity="0.55" filter="url(#ag-girl-soft)"/>
-  <use href="#ag-girl-l2" fill="url(#ag-girl-skB)" stroke="#C9A227" stroke-width="0.7" stroke-opacity="0.65"/>
-  <use href="#ag-girl-l3" transform="translate(0,6)" fill="#051710" opacity="0.55" filter="url(#ag-girl-soft)"/>
-  <use href="#ag-girl-l3" fill="url(#ag-girl-skC)" stroke="#C9A227" stroke-width="0.7" stroke-opacity="0.65"/>
-  <use href="#ag-girl-l4" transform="translate(0,6)" fill="#051710" opacity="0.55" filter="url(#ag-girl-soft)"/>
-  <use href="#ag-girl-l4" fill="url(#ag-girl-skD)" stroke="#C9A227" stroke-width="0.7" stroke-opacity="0.65"/>
-  <!-- satin sheen down skirt center -->
-  <path d="M104,125 C100,170 96,220 92,272 L128,272 C124,220 120,170 116,125 Z" fill="#F7E8B5" opacity="0.06" filter="url(#ag-girl-soft)"/>
-
-  <!-- upper back / shoulders skin -->
-  <path d="M86,84 C84.5,64 89,49 96,45.5 C100,43.6 105,42.6 110,42.6 C115,42.6 120,43.6 124,45.5 C131,49 135.5,64 134,84 Z" fill="#C68E6B"/>
-
-  <!-- fitted bodice -->
-  <path d="M89,62 C95,66 125,66 131,62 C130,76 127,92 122,108 C121,113 121,116 121.5,119 L98.5,119 C99,116 99,113 98,108 C93,92 90,76 89,62 Z" fill="url(#ag-girl-bod)"/>
-  <path d="M89,62 C95,66.5 125,66.5 131,62" fill="none" stroke="#C9A227" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="M96,68 C94,84 95,100 98.5,116" fill="none" stroke="#0A3D2C" stroke-width="0.8" opacity="0.8"/>
-  <path d="M124,68 C126,84 125,100 121.5,116" fill="none" stroke="#0A3D2C" stroke-width="0.8" opacity="0.8"/>
-  <path d="M98.5,118 Q110,121.5 121.5,118" fill="none" stroke="#C9A227" stroke-width="1.3"/>
-
-  <!-- arms -->
-  <path d="M88,49.5 C82,54 78,64 76.5,77 C75,91 73.5,104 72.5,115 C71.8,121 72.6,125 76,125.5 C79.3,126 80.6,122 81,117 C82,105 83.5,92 85,81 C86.5,69 89,60 94.5,55 C93,51.5 91,49.5 88,49.5 Z" fill="#C68E6B"/>
-  <path d="M132,49.5 C138,54 142,64 143.5,77 C145,91 146.5,104 147.5,115 C148.2,121 147.4,125 144,125.5 C140.7,126 139.4,122 139,117 C138,105 136.5,92 135,81 C133.5,69 131,60 125.5,55 C127,51.5 129,49.5 132,49.5 Z" fill="#C68E6B"/>
-  <path d="M81,112 C82,101 83.5,90 85.5,81" fill="none" stroke="#A9744F" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
-  <path d="M139.2,112 C138.2,101 136.8,90 134.8,81" fill="none" stroke="#A9744F" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
-
-  <!-- gold satin bow: tails, loops, knot -->
-  <use href="#ag-girl-tail" fill="url(#ag-girl-tailg)"/>
-  <use href="#ag-girl-tail" transform="translate(220,0) scale(-1,1)" fill="url(#ag-girl-tailg)"/>
-  <use href="#ag-girl-loop" fill="url(#ag-girl-gold)" stroke="#8A6A1F" stroke-width="0.6" stroke-opacity="0.6"/>
-  <use href="#ag-girl-loop" transform="translate(220,0) scale(-1,1)" fill="url(#ag-girl-gold)" stroke="#8A6A1F" stroke-width="0.6" stroke-opacity="0.6"/>
-  <path d="M102,121.5 C94,123 88.5,120.8 86.8,116.8" fill="none" stroke="#8A6A1F" stroke-width="0.7" opacity="0.7"/>
-  <path d="M118,121.5 C126,123 131.5,120.8 133.2,116.8" fill="none" stroke="#8A6A1F" stroke-width="0.7" opacity="0.7"/>
-  <path d="M104.8,112.8 C102.8,114.6 102.8,120.6 104.8,122.6 C108,124.2 112,124.2 115.2,122.6 C117.2,120.6 117.2,114.6 115.2,112.8 C112,111.2 108,111.2 104.8,112.8 Z" fill="#C9A227"/>
-  <path d="M106,114.4 C108.5,113.4 111.5,113.4 114,114.4" fill="none" stroke="#F7E8B5" stroke-width="0.9" stroke-linecap="round"/>
-
-  <!-- hair: bun + half-updo cascade with curl lobes -->
-  <circle cx="110" cy="16" r="7.5" fill="url(#ag-girl-hairg)"/>
-  <path d="M110,16.5 C101,16.5 96,22 96,30 C96,36 97.5,40.5 100,44 C96.5,50 95,57 95.5,63 C93.5,70 93,77 95.5,83 Q95,95.5 102.5,89.5 Q110,96.5 117.5,89.5 Q125,95.5 124.5,83 C127,77 126.5,70 124.5,63 C125,57 123.5,50 120,44 C122.5,40.5 124,36 124,30 C124,22 119,16.5 110,16.5 Z" fill="url(#ag-girl-hairg)"/>
-  <g fill="none" stroke="#241812" stroke-width="1.3" stroke-linecap="round">
-    <path d="M104,20 C101.5,28 101,36 102.5,44"/>
-    <path d="M116,20 C118.5,28 119,36 117.5,44"/>
-    <path d="M110,34 C108,48 107.5,62 106,80"/>
-    <path d="M99.5,52 C97.5,62 97,72 98.5,82"/>
-    <path d="M120.5,52 C122.5,62 123,72 121.5,82"/>
-    <path d="M103.5,12 C106,8.5 114,8.5 116.5,12"/>
-  </g>
-  <path d="M101,30 C99.5,38 99.5,46 101,54" fill="none" stroke="#55402C" stroke-width="1.1" stroke-linecap="round" opacity="0.9"/>
-  <path d="M101,84 C99.5,88 100.5,91 103,92" fill="none" stroke="#241812" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="M118,84 C119.5,88 118.5,91 116,92" fill="none" stroke="#241812" stroke-width="1.2" stroke-linecap="round"/>
-
-  <!-- tiara -->
-  <path d="M101,13 Q110,7 119,13 Q110,10 101,13 Z" fill="#C9A227"/>
-  <path d="M106.5,10.5 L110,2.5 L113.5,10.5 Q110,9 106.5,10.5 Z" fill="#F0D783"/>
-  <path d="M101.8,12.3 L104,5.8 L107.2,10.8 Q104.4,10 101.8,12.3 Z" fill="#F0D783"/>
-  <path d="M118.2,12.3 L116,5.8 L112.8,10.8 Q115.6,10 118.2,12.3 Z" fill="#F0D783"/>
-  <circle cx="110" cy="2.5" r="1" fill="#F7E8B5"/>
-  <circle cx="104" cy="5.8" r="0.8" fill="#F7E8B5"/>
-  <circle cx="116" cy="5.8" r="0.8" fill="#F7E8B5"/>
-
-  <!-- bouquet at her right side (viewer's left) -->
-  <g transform="translate(2,-9)">
-    <path d="M73,134 L66,130 M73,135 L64,136" stroke="#2E8B5F" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M60,126 C55,120 53.5,114 55,109 C59,113 61.5,119 62,126 Z" fill="#7FBF6A"/>
-    <path d="M70,122 C71,115 74.5,110 79,108 C78,114 74.5,119.5 71,123 Z" fill="#7FBF6A"/>
-    <path d="M57,138 C51,137 47,133 46,128 C51.5,129 56,133 58.5,137 Z" fill="#7FBF6A"/>
-    <use href="#ag-girl-fl" transform="translate(68,124) scale(1.15)" fill="#FBF6EC"/>
-    <use href="#ag-girl-fl" transform="translate(60,129) scale(1.05) rotate(20)" fill="#F2D8DA"/>
-    <use href="#ag-girl-fl" transform="translate(72,132) rotate(-15)" fill="#F2D8DA"/>
-    <use href="#ag-girl-fl" transform="translate(63,138) scale(1.1) rotate(35)" fill="#FBF6EC"/>
-    <use href="#ag-girl-fl" transform="translate(69,143) scale(0.9)" fill="#F2D8DA"/>
-    <circle cx="68" cy="124" r="1.1" fill="#C9A227"/>
-    <circle cx="60" cy="129" r="1" fill="#C9A227"/>
-    <circle cx="72" cy="132" r="1" fill="#C9A227"/>
-    <circle cx="63" cy="138" r="1.1" fill="#C9A227"/>
-    <circle cx="69" cy="143" r="0.9" fill="#C9A227"/>
-  </g>
-
-  <!-- gold sparkles on the skirt -->
-  <g fill="#F7E8B5">
-    <circle cx="75" cy="170" r="1.2"/>
-    <circle cx="120" cy="158" r="1" opacity="0.85"/>
-    <circle cx="145" cy="178" r="1.4"/>
-    <circle cx="60" cy="200" r="1.2" opacity="0.9"/>
-    <circle cx="100" cy="192" r="1"/>
-    <circle cx="160" cy="208" r="1.3"/>
-    <circle cx="45" cy="232" r="1.2" opacity="0.85"/>
-    <circle cx="85" cy="225" r="1"/>
-    <circle cx="130" cy="236" r="1.5"/>
-    <circle cx="175" cy="244" r="1.1" opacity="0.9"/>
-    <circle cx="65" cy="258" r="1.3"/>
-    <circle cx="110" cy="262" r="1"/>
-    <circle cx="150" cy="260" r="1.2" opacity="0.85"/>
-  </g>
-</svg></div>
+    <div class="waterBand" aria-hidden="true"></div>
+    <div class="gReflect" aria-hidden="true"></div>
+    <div class="girlWrap" aria-hidden="true"><img class="girlImg" src="girl.webp" alt=""></div>
     <div id="cardFlies" aria-hidden="true"></div>
 
     <div class="pages">
@@ -1779,10 +1188,48 @@ function advance(){
 }
 function back(){ if(cur>0) goTo(cur-1); }
 
-/* ── cinematic intro (video plays on tap, then card fades in) ── */
+/* ── RSVP gate ── */
+const SEATS_ASSIGNED=3;
+const rsvp=$('#rsvp'), rsvpSteps=[$('#rsvpS1'),$('#rsvpS2'),$('#rsvpS3')];
+let rsvpPhoneVal='', seatsSel=SEATS_ASSIGNED;
+function rsvpShow(i){ rsvpSteps.forEach((s,k)=>s.classList.toggle('on',k===i)); }
+function getRsvp(){ try{ return JSON.parse(localStorage.getItem('perlitaXVrsvp')); }catch(e){ return null; } }
+function saveRsvp(d){ try{ localStorage.setItem('perlitaXVrsvp',JSON.stringify(d)); }catch(e){} }
+rsvp.addEventListener('click',e=>e.stopPropagation());
+$('#rsvpNext').addEventListener('click',()=>{
+  const digits=($('#rsvpPhone').value||'').replace(/\D/g,'');
+  if(!digits.length){ $('#rsvpErr').textContent='Por favor ingresa tu número'; return; }
+  $('#rsvpErr').textContent='';
+  rsvpPhoneVal=digits;
+  rsvpShow(1);
+});
+$('#rsvpPhone').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#rsvpNext').click(); });
+$$('.seatBtn').forEach(b=>b.addEventListener('click',()=>{
+  seatsSel=+b.dataset.n;
+  $$('.seatBtn').forEach(x=>x.classList.toggle('on',x===b));
+}));
+$('#rsvpConfirm').addEventListener('click',()=>{
+  saveRsvp({phone:rsvpPhoneVal, seats:seatsSel, assigned:SEATS_ASSIGNED, when:new Date().toISOString()});
+  $('#rsvpFinSub').textContent='Has confirmado '+seatsSel+(seatsSel===1?' asiento':' asientos')+'. ¡Nos vemos el 19 de septiembre!';
+  rsvpShow(2);
+});
+$('#rsvpGo').addEventListener('click',()=>{
+  rsvp.classList.remove('on');
+  startVideo();
+});
+
+/* ── cinematic intro (video plays after RSVP, then card fades in) ── */
+const veil=$('#veil');
 let opened=false, introDone=false;
-function onVidTime(){ if(vid.duration && vid.currentTime>=vid.duration-0.85) finishIntro(); }
-async function openInvite(){
+function onVidTime(){ if(vid.duration && vid.currentTime>=vid.duration-1.1) finishIntro(); }
+function openInvite(){
+  if(opened)return;
+  const done=getRsvp();
+  if(done){ startVideo(); return; }
+  rsvp.classList.add('on'); rsvpShow(0);
+  setTimeout(()=>{ try{$('#rsvpPhone').focus({preventScroll:true});}catch(e){} },500);
+}
+async function startVideo(){
   if(opened)return; opened=true;
   envScene.classList.add('opening');
   vid.addEventListener('timeupdate',onVidTime);
@@ -1802,11 +1249,18 @@ async function finishIntro(){
   if(introDone)return; introDone=true;
   vid.removeEventListener('timeupdate',onVidTime);
   skipBtn.classList.remove('vis');
-  envScene.classList.add('bye');
+  if(!reduced){
+    veil.classList.add('on');        // bloom of warm light over the video
+    await wait(830);
+  }
+  body.dataset.phase='card';         // swap layers beneath the veil
   card.classList.add('in');
-  await wait(reduced?150:850);
-  body.dataset.phase='card';
   try{ vid.pause(); }catch(e){}
+  if(!reduced){
+    veil.classList.remove('on'); veil.classList.add('out');
+    setTimeout(()=>veil.classList.remove('out'),1400);
+  }
+  await wait(reduced?150:380);
   goTo(0);
 }
 function replay(){
